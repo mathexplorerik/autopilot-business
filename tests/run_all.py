@@ -86,6 +86,7 @@ SUITES = [
     ("Strategy", "test_publishing_strategy", "run_all", None),
     ("DashboardCLI", "test_dashboard_cli", "run_all", None),
     ("Command", "test_command_parser", "run_all", None),
+    ("PagesRule", "test_parser_pages_rule", "run_all", None),
     ("Ask", "test_master_ask", "run_all", None),
     ("Args", "test_master_args", "run_all", None),
     ("Choices", "test_master_choices", "run_all", None),

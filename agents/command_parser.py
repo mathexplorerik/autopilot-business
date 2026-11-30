@@ -22,6 +22,10 @@ class CommandParser:
     MAX_NICHE_CHARS = 60
     MIN_PAGES = 1
     MAX_PAGES = 300
+    # master.py only builds a book of the requested length for story books in this
+    # range (the range the story engine was checked at). A test keeps it in sync.
+    PAGES_HONOURED_MIN = 10
+    PAGES_HONOURED_MAX = 60
 
     AGE_WORDS = {
         "toddler": "toddler", "toddlers": "toddler",
@@ -165,8 +169,10 @@ class CommandParser:
         if pages is not None:
             if pages < self.MIN_PAGES or pages > self.MAX_PAGES:
                 errors.append("pages must be between " + str(self.MIN_PAGES) + " and " + str(self.MAX_PAGES) + " (got " + str(pages) + ")")
+            elif result["book_type"] == "story" and self.PAGES_HONOURED_MIN <= pages <= self.PAGES_HONOURED_MAX:
+                notes.append("pages=" + str(pages) + " is used: the story book will have " + str(pages) + " pages")
             else:
-                warnings.append("pages=" + str(pages) + " will be ignored: master.py builds the book with its default page count")
+                warnings.append("pages=" + str(pages) + " will be ignored: --pages only works for story books of " + str(self.PAGES_HONOURED_MIN) + "-" + str(self.PAGES_HONOURED_MAX) + " pages, otherwise master.py uses the default page count")
         if age and age != "kids":
             warnings.append("age=" + age + " will be ignored: the age comes from the niche research")
         provider = result["provider"]
