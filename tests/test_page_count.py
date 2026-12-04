@@ -64,6 +64,12 @@ def check(args, expected):
     if any(int(n) != expected for n in title_numbers):
         problems.append("the listing text says " + str(title_numbers))
 
+    summary = re.search(r"^Pages\s*:\s*(\d+)", out, re.M)
+    if not summary:
+        problems.append("the research summary has no Pages line")
+    elif int(summary.group(1)) != expected:
+        problems.append("the research summary says " + summary.group(1))
+
     stats = load("output/analytics/stats.json")["pages"]
     if stats != expected:
         problems.append("analytics says " + str(stats))

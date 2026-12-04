@@ -27,7 +27,8 @@ class ResearchAgent:
     def research(
         self,
         niche: str,
-        season: str = ""
+        season: str = "",
+        pages: int = None
     ):
 
         print("\n🔍 Research Agent Running...\n")
@@ -36,6 +37,11 @@ class ResearchAgent:
             niche=niche,
             season=season
         )
+
+        # If the caller already knows the book length, show that in the summary
+        # instead of the research default.
+        if isinstance(pages, int) and pages > 0:
+            report.pages = pages
 
         self._print_summary(report)
 

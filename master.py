@@ -325,7 +325,7 @@ class MasterCommand:
         # Research
         self._step("Research")
         research = ResearchAgent()
-        report   = research.research(config['niche'], season=config.get('season', ''))
+        report   = research.research(config['niche'], season=config.get('season', ''), pages=self._pages_for_build(config))
         results['research'] = '✅'
 
         # Book
