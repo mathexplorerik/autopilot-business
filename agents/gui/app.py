@@ -404,10 +404,12 @@ class AutopilotGUI(ctk.CTk):
 
         except Exception as e:
 
+            # Python deletes e when this block ends, so keep its text for the later callback
+            message = str(e)
             self.after(
                 0,
                 lambda: self.log(
-                    f"❌ {e}"
+                    f"❌ {message}"
                 )
             )
 

@@ -5,6 +5,16 @@ Master Command System
 ==========================================================
 """
 import sys
+
+# Read API keys from .env, so a key does not have to be exported in every new terminal.
+# A variable that is already set in the terminal wins (override=False). Skipped if
+# python-dotenv is not installed.
+try:
+    from dotenv import load_dotenv
+    load_dotenv(override=False)
+except ImportError:
+    pass
+
 import json
 import time
 from datetime import datetime
