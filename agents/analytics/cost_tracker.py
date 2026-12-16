@@ -27,6 +27,29 @@ class CostTracker:
         "stability": 0.030,
     }
 
+    def count_new_images(self, generated_pages) -> int:
+        """
+        How many pages got a NEW image from a paid provider in this run.
+        Not counted: pages whose image was reused (skipped by resume), the
+        manual provider (it makes no image), failed pages, and pages with
+        no image information.
+        """
+        if not isinstance(generated_pages, list):
+            return 0
+        count = 0
+        for page in generated_pages:
+            image = page.get("image") if isinstance(page, dict) else None
+            if not isinstance(image, dict):
+                continue
+            if image.get("success") is not True:
+                continue
+            if image.get("skipped"):
+                continue
+            if image.get("provider") == "manual":
+                continue
+            count += 1
+        return count
+
     def calculate_book_cost(self, provider: str, total_pages: int, images_generated: int = None) -> dict:
         provider_key = (provider or "manual").lower()
         cost_per_image = self.COST_PER_IMAGE.get(provider_key, self.COST_PER_IMAGE["manual"])

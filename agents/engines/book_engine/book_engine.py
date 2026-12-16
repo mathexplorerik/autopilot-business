@@ -112,7 +112,7 @@ class BookEngine:
         )
 
         generated_pages = self.pipeline.generate()
-        images_found = sum(1 for p in generated_pages if p.get("image", {}).get("success") and p.get("image", {}).get("provider") != "manual")
+        images_found = self.cost_tracker.count_new_images(generated_pages)
         cost_data = self.cost_tracker.calculate_book_cost(
             provider=provider,
             total_pages=pages["pages"],

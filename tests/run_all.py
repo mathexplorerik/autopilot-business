@@ -91,6 +91,7 @@ SUITES = [
     ("Args", "test_master_args", "run_all", None),
     ("Choices", "test_master_choices", "run_all", None),
     ("EnvFile", "test_master_env", "run_all", None),
+    ("Cost", "test_cost_tracker", "run_all", None),
     ("PageCount", "test_page_count", "run_all", None),
     ("Pipeline",   "test_pipeline", "run_all", None),
     ("Stress",     "test_stress_500_books", "main", {"total_books": 500}),
